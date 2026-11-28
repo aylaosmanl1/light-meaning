@@ -176,7 +176,8 @@ td:first-child{font-weight:700}
 .refs li{break-inside:avoid;margin-bottom:10px;overflow-wrap:anywhere}
 footer .big{font:800 clamp(40px,9vw,120px)/.95 Unbounded,sans-serif;letter-spacing:-.05em;margin:0}
 footer p{font-size:16px;margin:18px 0 0}
-@media(max-width:900px){.top a[href="#conclusions"],.top a[href="#sources"]{display:none}.top a{padding:7px 10px}}
+@media(max-width:1180px){.top a[href="#genres"],.top a[href="#conclusions"]{display:none}.top a{padding:7px 10px}}
+@media(max-width:820px){.top a[href="#discussion"],.top a[href="#sources"]{display:none}}
 @media(max-width:960px){.lab,.brief{grid-template-columns:minmax(0,1fr)}.hero-sub{grid-template-columns:minmax(0,1fr)}.stickers{justify-content:flex-start}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.trio{grid-template-columns:minmax(0,1fr)}.stage{height:min(80vw,620px)}}
 @media(max-width:720px){.bento,.duo2,.concl{grid-template-columns:minmax(0,1fr)}.scenes{grid-template-columns:minmax(0,1fr);margin-top:0}.tl-line{display:none}.clock{align-self:flex-start;padding:0}.clock::before{display:none}}
 @media(max-width:600px){.top a:not(.home):not([href="#lab"]){display:none}.labl{position:sticky;top:66px;z-index:10;background:var(--teal);padding-bottom:10px}.stage{height:40svh;min-height:240px;box-shadow:4px 4px 0 #16131c}.read{margin-top:12px;padding:16px}.meters{grid-template-columns:minmax(0,1fr);gap:10px}.moods{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{flex-wrap:wrap}.tabs button{flex:1 1 auto}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.ksw{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:16px}.pc{padding:22px}table{font-size:14px}th,td{padding:8px 12px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1.5px solid var(--hair)}.stack td{display:block;border:0;padding:3px 14px}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:500}.stack td:first-child::before{display:none}.tile,.pc,.stage{box-shadow:4px 4px 0 var(--line)}}
@@ -247,3 +248,53 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 .credits .refs a{color:#16131c}
 @media(max-width:960px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.frames{grid-template-columns:repeat(2,minmax(0,1fr))}.tp3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cases,.trio{grid-template-columns:minmax(0,1fr)}.readgrid{grid-template-columns:minmax(0,1fr) 104px;gap:12px}.strip{padding:28px 10px}.frames{gap:10px}.frcap{flex-direction:column;gap:2px}.frcap span{text-align:left}}
+
+/* problem */
+.prob{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:26px}
+.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;margin-top:22px}
+.pad{padding:24px}
+.statement{padding:28px}
+.statement h3{font:700 22px/1.2 Unbounded,sans-serif;color:#fff}
+.statement p{font-size:18px;margin:0;color:#fff}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:16px}
+.ticks li{position:relative;padding-left:26px}
+.ticks li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--tang);border:2px solid #16131c}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow span{border:2px solid #16131c;border-radius:99px;padding:5px 12px;font-weight:600;font-size:15px;background:#fff}
+.flow span:nth-of-type(3){background:var(--teal)}
+.flow i{font-style:normal;font-weight:700}
+/* physics sheet */
+.phys{--ink:#16131c;--mute:#5d5867;--hair:#dcd8e3;color:#16131c;background-color:#fff;background-image:linear-gradient(rgba(58,91,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(58,91,255,.08) 1px,transparent 1px);background-size:18px 18px;border:2px solid #16131c;border-radius:20px;padding:18px 20px;margin:6px 0 4px}
+.phys .plab{font:700 13px/1 Unbounded,sans-serif;margin:0 0 8px;color:#3a5bff}
+.phys .eq{font-family:"STIX Two Text",Cambria,"Times New Roman",serif;font-style:italic;font-size:clamp(28px,2.8vw,36px);line-height:1.2;margin:2px 0 12px;color:#16131c}
+.phys .eq.sm{font-size:21px;margin-top:12px}
+.eq sub{font-size:.6em}
+.vars{grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px;font-size:14.5px;margin:0 0 12px}
+.vars dt{font-family:"STIX Two Text",Cambria,serif;font-style:italic;font-size:17px;color:#16131c;font-weight:600}
+.isqfig,.cosfig{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:#5d5867;margin-bottom:10px}
+.isqfig svg,.cosfig svg{width:100%;height:auto;display:block}
+.phys .isq .bar{background:#ff6b35;border:1.5px solid #16131c}
+.phys .isq .n{color:#5d5867}
+.mini{border-collapse:collapse;font-size:14px;margin:4px 0 10px;width:100%;font-variant-numeric:tabular-nums}
+.mini th,.mini td{border:1.5px solid #16131c;padding:4px 6px;text-align:center;background:#fff;color:#16131c}
+.mini th{font-family:"STIX Two Text",serif;font-style:italic;background:#f3f1f6}
+.phys .ex{font-size:14.5px;line-height:1.55;margin:10px 0 0;padding:10px 12px;border-left:4px solid #ff6b35;background:rgba(255,255,255,.85);max-width:none}
+.ex b{font-weight:700}
+.planck svg{width:100%;height:auto;display:block}
+.plg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#5d5867;margin-top:4px}
+.plg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.phys .pen{color:#5d5867}
+.phys .pen svg{background:#fff;border:1.5px solid #dcd8e3;border-radius:12px}
+.c-night .ksw .mute,.c-sky .ksw .mute{color:var(--mute)}
+/* discussion */
+.disc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+.dtag{display:inline-block;font:700 14px/1 Unbounded,sans-serif;padding:8px 12px;border:2px solid #16131c;border-radius:99px;margin-bottom:16px;color:#16131c}
+#discussion .ticks{font-size:15.5px}
+.apa{list-style:none;margin:28px auto 0;padding:0;max-width:980px;font-size:15.5px}
+.apa li{padding-left:2.2em;text-indent:-2.2em;margin-bottom:12px;overflow-wrap:anywhere}
+.apa a{color:#2443c4}
+.basis{font-size:14.5px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.basis b{display:block;font-weight:700;margin-bottom:2px}
+.case .src{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+@media(max-width:960px){.prob,.rq,.disc3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.isqfig,.cosfig{grid-template-columns:minmax(0,1fr)}.phys{padding:14px}}
