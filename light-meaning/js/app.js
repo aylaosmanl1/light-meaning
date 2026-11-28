@@ -4,7 +4,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=RENDERER();
-const LINE="it's fine. i'm fine.";
+const LINE="No, I am your father.";
 const raw=k=>{const t=k/100;let r,g,b;if(t<=66){r=255;g=99.47*Math.log(t)-161.12}else{r=329.7*Math.pow(t-60,-.1332);g=288.12*Math.pow(t-60,-.0755)}if(t>=66)b=255;else if(t<=19)b=0;else b=138.52*Math.log(t-10)-305.04;return [r,g,b].map(v=>Math.min(255,Math.max(0,v))/255)};
 const kcss=k=>{const c=raw(k),m=Math.max(...c);return 'rgb('+c.map(v=>Math.round(v/m*255)).join(',')+')'};
 const planSVG=(p,lab)=>{const c=100,rd=x=>x*Math.PI/180,sg=p.az>=0?1:-1,ang=rd(p.az),rr=36+Math.min(p.d,4)/4*48,lx=c+Math.sin(ang)*rr,ly=c+Math.cos(ang)*rr,col=kcss(p.k);
