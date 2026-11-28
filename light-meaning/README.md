@@ -2,7 +2,9 @@
 
 **What if light changed the meaning?** An interactive study of how light intensity, direction, colour temperature and shadow change what an image says, built for a free-choice university course on optics and multimedia design.
 
-Same face, same line ("it's fine. i'm fine."). Only the light changes. Drag the light around the film frame and watch the line go from chill to unhinged to deeply suspicious.
+**Ayla Osmanli, MKDfu-23 group, 2026**
+
+Same face, same line ("No, I am your father."). Only the light changes. Drag the light around the film frame and watch the line go from heartfelt reveal to full villain energy to total mystery.
 
 ## What's inside
 
