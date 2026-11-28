@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light Changes Meaning</title>
+<meta name="description" content="An interactive study of how light intensity, direction, colour temperature and shadow change the meaning of an image, with a live relighting lab, film examples and a lighting plan for a short film.">
+<meta name="theme-color" content="#a3e6dc">
+<meta property="og:title" content="Light Changes Meaning">
+<meta property="og:description" content="Same face, same line. Only the light changes. An interactive optics and cinema project.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="top"><nav aria-label="Sections"><a class="home" href="#lab"><i></i>Light / Meaning</a><a href="#lab">Lab</a><a href="#principles">Ingredients</a><a href="#cases">Film examples</a><a href="#genres">Genres</a><a href="#strategy">My film</a><a href="#conclusions">Conclusions</a><a href="#sources">Sources</a></nav></div>
+
+<section class="band tealband hero" id="lab">
+ <div class="wrap">
+  <h1>What if light changed the meaning?</h1>
+  <div class="hero-sub">
+   <p>Same face, same line of dialogue. Only the light changes. Drag the light around the frame and watch "it's fine. i'm fine." go from chill to unhinged to deeply suspicious. Then see how filmmakers use the same tricks, and how I'd light my own short film.</p>
+   <div class="stickers"><span class="stk">Free-choice course project</span><span class="stk">Optics × cinema</span><span class="stk">Try it, it's live</span></div>
+  </div>
+  <div class="lab">
+   <div>
+    <div class="labl">
+     <div class="stage film" id="stage" tabindex="0" role="application" aria-label="Lit film frame. Drag, or use the arrow keys, to move the light.">
+      <canvas id="main"></canvas>
+      <div class="lb t"><span>Scene 12, take 3</span><span id="tc">00:42:17:08</span></div>
+      <div class="lb b"><span class="subt" id="tag" spellcheck="false" title="Click to write your own line">it's fine. i'm fine.</span></div>
+      <div class="sunmk" id="sun"><span id="sunl" hidden>behind</span></div>
+      <div class="hint" id="hint">Drag anywhere to move the light</div>
+     </div>
+    </div>
+    <div class="tile read" aria-live="polite">
+     <div class="read-top"><span class="mute small">Reads as</span><b id="word">Dignified</b><div class="tags" id="tags"></div></div>
+     <div class="readgrid">
+      <div class="meters">
+       <div><div class="mt-l"><span>Safe</span><span>Threatening</span></div><div class="mt-t s"><i id="m1"></i></div></div>
+       <div><div class="mt-l"><span>Revealing</span><span>Concealing</span></div><div class="mt-t c"><i id="m2"></i></div></div>
+       <div><div class="mt-l"><span>Warm</span><span>Cold</span></div><div class="mt-t k"><i id="m3"></i></div></div>
+      </div>
+      <figure class="plotbox"><div id="plot"></div><figcaption>Lighting plot, top view</figcaption></figure>
+     </div>
+     <p class="why" id="why"></p>
+    </div>
+   </div>
+   <div class="tile panel">
+    <p class="lbl">Pick a mood <span>tap to relight</span></p>
+    <div class="moods" id="moods"></div>
+    <div class="tabs" role="tablist" id="tabs">
+     <button role="tab" id="t-dir" aria-controls="p-dir" aria-selected="true">Direction</button>
+     <button role="tab" id="t-int" aria-controls="p-int" aria-selected="false" tabindex="-1">Brightness</button>
+     <button role="tab" id="t-col" aria-controls="p-col" aria-selected="false" tabindex="-1">Colour</button>
+     <button role="tab" id="t-sha" aria-controls="p-sha" aria-selected="false" tabindex="-1">Shadows</button>
+     <button role="tab" id="t-acc" aria-controls="p-acc" aria-selected="false" tabindex="-1">Extras</button>
+    </div>
+    <div class="tp" role="tabpanel" id="p-dir" aria-labelledby="t-dir">
+     <p class="dval" id="dval"></p>
+     <div class="chips" id="c-dir"></div>
+     <div id="s-dir"></div>
+     <div class="note"><b>Why it matters:</b> we're used to light from above, like the sun. Light from an unusual angle makes a familiar face look "off".</div>
+    </div>
+    <div class="tp" role="tabpanel" id="p-int" aria-labelledby="t-int" hidden>
+     <div id="s-int"></div>
+     <div class="note" id="n-int"></div>
+    </div>
+    <div class="tp" role="tabpanel" id="p-col" aria-labelledby="t-col" hidden>
+     <div class="chips" id="c-col"></div>
+     <div id="s-col"></div>
+     <div class="note"><b>Why it matters:</b> low numbers look orange, like candles and sunsets; high numbers look blue, like shade and screens. The camera treats 5600 K (daylight) as neutral white.</div>
+    </div>
+    <div class="tp" role="tabpanel" id="p-sha" aria-labelledby="t-sha" hidden>
+     <div class="chips" id="c-sha"></div>
+     <div id="s-sha"></div>
+     <div class="note" id="n-sha"></div>
+    </div>
+    <div class="tp" role="tabpanel" id="p-acc" aria-labelledby="t-acc" hidden>
+     <div id="s-acc"></div>
+     <div class="note"><b>Back light (rim)</b> draws a bright outline that separates the actor from the background; give it a different colour from the key for a stylised look. <b>Backdrop light</b> decides whether the face floats in darkness or sits in a room.</div>
+    </div>
+    <div class="acts"><button class="btn" id="undo" type="button" disabled>Undo</button><button class="btn" id="reset" type="button">Reset</button><button class="btn solid" id="copy" type="button" style="margin-left:auto">Copy lighting spec</button></div>
+   </div>
+  </div>
+  <p class="foot">This isn't a filter. The frame is calculated from how real light behaves: it gets weaker with distance, softer from bigger sources, and warmer or cooler in colour. Click the subtitle to write your own line.</p>
+ </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div><span>Lights <em>✦</em> Camera <em>✦</em> Meaning <em>✦</em> Key <em>✦</em> Fill <em>✦</em> Back light <em>✦</em> Same line, new story <em>✦</em></span><span>Lights <em>✦</em> Camera <em>✦</em> Meaning <em>✦</em> Key <em>✦</em> Fill <em>✦</em> Back light <em>✦</em> Same line, new story <em>✦</em></span></div></div>
+
+<section class="band" id="principles">
+ <div class="wrap">
+  <h2>The four ingredients of light</h2>
+  <p class="lede">You don't need a physics degree to light a scene well. Four simple ideas explain most of what cinematographers, photographers and designers do, and each one changes how the audience feels.</p>
+  <p class="mute small">How I approached this: I read research on light and perception, studied five films and two advertising studies, tested each idea in the lab above, and then planned the lighting for a short film of my own.</p>
+  <div class="bento">
+   <article class="pc c-tang">
+    <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#16131c" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M26 6l-3 3M9 23l-3 3"/></svg></div>
+    <h3>Brightness: how much light, and where it lands</h3>
+    <p>Light gets weaker fast as it travels. Move a lamp twice as far away and only a quarter of the light reaches the actor. That's why a lamp close to a face makes the background go black, while a lamp further away lights the whole room more evenly.</p>
+    <p>What matters most is the difference between the bright and dark side of the face, called contrast. Cinematographers talk about high-key (bright, low contrast, think sitcoms) and low-key (dark, high contrast, think thrillers).</p>
+    <div class="vis isq" id="isq"></div>
+    <p class="take"><b>Designer takeaway:</b> want the character to feel alone? Bring the light close. Want an open, welcoming scene? Light the space, not just the face.</p>
+    <details class="sci"><summary>The science bit</summary><p>This is the inverse-square law: brightness = light output ÷ distance². Photographers measure brightness in "stops"; one stop is double or half the light. Contrast ratio = (key light + fill light) ÷ fill light.</p></details>
+    <button class="link" type="button" data-tab="int">Try it in the lab</button>
+   </article>
+   <article class="pc c-pink">
+    <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#16131c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27L25 7M14 7h11v11"/></svg></div>
+    <h3>Direction: where the light comes from</h3>
+    <p>The angle of the light decides which parts of a face are bright and which are in shadow, and our brain reads those shadows as shape. Because we grew up under the sun, the brain expects light to come from one place: above.</p>
+    <p>When light comes from somewhere unusual, a familiar face starts to look strange. Light from below (the torch-under-the-chin look) feels creepy; light from straight above hides the eyes and feels secretive.</p>
+    <div class="vis balls" id="balls"></div>
+    <p class="take"><b>Designer takeaway:</b> light from about 45° to the side and above looks natural and trustworthy. Break that rule only when you want the audience to feel uneasy.</p>
+    <details class="sci"><summary>The science bit</summary><p>Lambert's cosine law: a matte surface gets less light the more it turns away from the source. Ramachandran (1988) showed vision assumes a single light from above. Huttunen (2025) measured brain activity and found underlight, toplight and silhouettes triggered stronger early negative reactions to a face than a 45° light.</p></details>
+    <button class="link" type="button" data-tab="dir">Try it in the lab</button>
+   </article>
+   <article class="pc c-sky">
+    <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#16131c" stroke-width="2.6" stroke-linecap="round"><path d="M13 19V6a3 3 0 0 1 6 0v13a6 6 0 1 1-6 0z"/><circle cx="16" cy="23" r="2.4" fill="#ff6b35" stroke="none"/></svg></div>
+    <h3>Colour: warm or cool light</h3>
+    <p>Light has a colour, measured in kelvin (K). Low numbers look orange, like candles and sunsets. High numbers look blue, like shade or a screen in the dark. Normal daylight sits in the middle, around 5600 K.</p>
+    <p>We connect these colours with moments in our lives: warm with evenings, fire and home; cool with night, hospitals and technology. Hollywood's favourite colour grade, teal and orange, simply pushes warm skin against a cool world.</p>
+    <div class="vis"><div class="kbar"></div><div class="ksw" id="ksw"></div></div>
+    <p class="take"><b>Designer takeaway:</b> fix your camera's white balance so it doesn't "correct" the mood away, and use warm or cool light on purpose.</p>
+    <details class="sci"><summary>The science bit</summary><p>Hotter objects glow bluer (black-body radiation), which is where the kelvin scale comes from. Sunsets look orange because sunlight passes through more air, which scatters away the blue (Rayleigh scattering). Kruithof (1941) suggested warm light feels best at low brightness; later studies question the exact numbers.</p></details>
+    <button class="link" type="button" data-tab="col">Try it in the lab</button>
+   </article>
+   <article class="pc c-night">
+    <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#16131c" stroke-width="2.6"><circle cx="16" cy="16" r="11"/><path d="M16 5a11 11 0 0 1 0 22z" fill="#16131c"/></svg></div>
+    <h3>Shadows: hard or soft</h3>
+    <p>Shadow edges depend on how big the light looks from the actor, not how strong it is. A small light, like a bare bulb or the midday sun, gives sharp, hard shadows. A big light, like a window or a softbox close by, wraps around the face and gives soft, gradual shadows.</p>
+    <div class="vis pen">
+     <div><svg viewBox="0 0 300 150" aria-hidden="true"><line x1="40" y1="75" x2="282" y2="66" stroke="#fff" stroke-opacity=".35"/><line x1="40" y1="75" x2="282" y2="122" stroke="#fff" stroke-opacity=".35"/><rect x="282" y="10" width="8" height="130" rx="2" fill="#5a5563"/><rect x="282" y="66" width="8" height="56" fill="#000"/><circle cx="40" cy="75" r="7" fill="var(--tang)"/><circle cx="150" cy="80" r="18" fill="#9b95a6"/></svg>Small light: hard edge</div>
+     <div><svg viewBox="0 0 300 150" aria-hidden="true"><defs><linearGradient id="pg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5563"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#5a5563"/></linearGradient></defs><line x1="40" y1="45" x2="282" y2="114" stroke="#fff" stroke-opacity=".35"/><line x1="40" y1="105" x2="282" y2="46" stroke="#fff" stroke-opacity=".35"/><line x1="40" y1="45" x2="282" y2="66" stroke="#fff" stroke-opacity=".35"/><line x1="40" y1="105" x2="282" y2="122" stroke="#fff" stroke-opacity=".35"/><rect x="282" y="10" width="8" height="130" rx="2" fill="#5a5563"/><rect x="282" y="46" width="8" height="20" fill="url(#pg1)"/><rect x="282" y="66" width="8" height="48" fill="#000"/><rect x="282" y="114" width="8" height="8" fill="url(#pg2)"/><rect x="32" y="45" width="16" height="60" rx="5" fill="var(--tang)"/><circle cx="150" cy="80" r="18" fill="#9b95a6"/></svg>Big light: soft edge</div>
+    </div>
+    <p class="take"><b>Designer takeaway:</b> hard light feels harsh, tense or honest; soft light feels gentle and flattering. A white sheet over a window is the cheapest softbox there is.</p>
+    <details class="sci"><summary>The science bit</summary><p>The fully dark core of a shadow is the umbra; the blurry edge is the penumbra. The edge gets wider when the light source is bigger or closer. The sun is huge but only covers 0.5° of the sky, so its shadows are sharp.</p></details>
+    <button class="link" type="button" data-tab="sha">Try it in the lab</button>
+   </article>
+  </div>
+  <div class="tile tp3">
+   <div>
+    <h3 style="font:700 clamp(21px,2vw,26px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">How film crews put it together: three-point lighting</h3>
+    <p>Almost every interview, vlog and film scene starts from the same recipe, then bends it for the story.</p>
+    <ul>
+     <li><b>Key light</b>: the main light, usually about 45° to one side. It sets the mood.</li>
+     <li><b>Fill light</b>: a softer light on the other side that lifts the shadows. Less fill means more drama.</li>
+     <li><b>Back light</b>: behind the actor, drawing a bright outline so they pop from the background.</li>
+    </ul>
+    <p style="margin-top:12px"><b>Motivated light</b> is the other big film idea: every light should seem to come from something in the scene, like a window, a lamp, a phone or a fire. It makes even stylised lighting feel believable. In the lab, the main light is the key, "Fill light" is the fill, and "Back light" in Extras is the back light.</p>
+   </div>
+   <div class="big-plot" id="plot3"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band c-lilac" id="cases">
+ <div class="wrap">
+  <h2>How films use light</h2>
+  <p class="lede" style="margin:0">Five famous films and images where a lighting choice changes how the audience feels, usually without them noticing. Each still is recreated in the lab, with its lighting plot in the corner.</p>
+  <div class="cases" id="casegrid"></div>
+  <div class="trio">
+   <div class="tile"><div class="duo"><i style="background:#9fb8ff"></i><i style="background:#ffc36b"></i></div><h3>Advertising: food looks worse in cold light</h3><p class="mute small" style="margin-bottom:8px">Otterbring, Löfgren &amp; Lestelius, 2014</p><p style="margin:0">The same frozen meals were shown under blue-ish and yellow-ish freezer lights. Under the cold light, people rated them lower for quality, looks and expected taste. Same product, different light, different verdict.</p></div>
+   <div class="tile"><div class="duo"><i style="background:#ffc36b"></i><i style="background:#9fb8ff"></i></div><h3>Advertising: warm for fun, cool for work</h3><p class="mute small" style="margin-bottom:8px">Journal of Research in Interactive Marketing, 2024</p><p style="margin:0">App screenshots were tinted warm or cool. Warm worked better for fun apps like games, cool for serious apps like banking. When colour matched the app, people liked the ad more and were more willing to download it.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band lightband" id="genres" style="--bandbg:#f1faf8">
+ <div class="wrap">
+  <h2>Same line, eight genres</h2>
+  <p class="lede">One actor, one line: "it's fine. i'm fine." Only the lighting changes, and suddenly it belongs to a completely different film. Each frame was rendered in the lab.</p>
+  <div class="strip"><div class="frames" id="frames"></div></div>
+  <div class="duo2">
+   <div class="tile"><h3>Why light changes meaning</h3><p><strong>It plays with what we expect.</strong> We grew up with the sun overhead and warm lamps at night. Light that matches this feels natural; light that breaks it feels like a warning.</p><p style="margin:0"><strong>It controls what we can see.</strong> Shadow hides information. Hide someone's eyes and we can't read them, so we start to distrust them. Research on lit faces found that lighting which hides or distorts features triggers stronger emotional reactions than lighting that shows them clearly.</p></div>
+   <div class="tile"><h3>What this means for multimedia design</h3><p><strong>Genres teach us the codes.</strong> Noir side light, horror underlight, the golden glow of romance: we've seen them so often that we decode them in a second. Designers can borrow a code or break it on purpose.</p><p style="margin:0"><strong>Treat light like typography.</strong> Pick a few clear lighting settings for a project (angle, contrast, colour, softness), connect each one to a feeling, and keep them consistent, or change them deliberately when the story changes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="strategy">
+ <div class="wrap">
+  <h2>My lighting plan: a short film called OFFLINE</h2>
+  <div class="brief">
+   <div>
+    <p class="lede"><strong>OFFLINE</strong> is a 30-second vertical short film (9:16) with three posters, for a campaign about switching off your phone. The same actor, framing and subtitle, "irl hits different.", appear in every scene. Only the lighting changes, and it carries the story from lonely to present.</p>
+    <p class="small mute">A fictional campaign created for this assignment.</p>
+   </div>
+   <div class="tile c-sky" style="padding:24px">
+    <h3>Five rules for the whole film</h3>
+    <ol class="rules">
+     <li><strong>Fix the camera's white balance</strong> (daylight, 5600 K) so the warm and cool shifts stay visible.</li>
+     <li><strong>Motivated light only:</strong> one believable source per scene (phone, window, sun).</li>
+     <li><strong>Contrast drops as the story gets warmer:</strong> very dramatic, then medium, then soft and even.</li>
+     <li><strong>The light gets bigger as the mood gets kinder:</strong> a small phone screen, then a window, then sunlight through a curtain.</li>
+     <li style="margin:0"><strong>The subtitle never changes.</strong> Any change in meaning comes from the light alone.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="tl"><div class="tl-line" aria-hidden="true"></div><div class="scenes" id="scenes"></div></div>
+  <div class="duo2">
+   <div class="tile"><h3>How I'd test it</h3><p style="margin:0">Show the three posters in random order to 20 or more people. They rate each one on simple scales (cold to warm, threatening to safe, lonely to connected) and say what "irl hits different." means to them. If the plan works, only scene 3 should feel genuine.</p></div>
+   <div class="tile"><h3>Shooting it on a student budget</h3><p style="margin:0">Scene 1: the phone screen plus a small cheap LED panel set to cool white, hidden below the frame. Scene 2: shoot just before sunrise next to a window, or use a cool LED through a white sheet. Scene 3: morning sun through a thin curtain, with a white wall or foam board as fill.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band c-sky" id="conclusions">
+ <div class="wrap">
+  <h2>Conclusions: what I learned</h2>
+  <div class="concl">
+   <div><h3>Light is part of the message</h3><p>With the same face and the same line, changing only the light moved the meaning from trustworthy to creepy to anonymous. Lighting is a storytelling decision, not just "making it visible".</p></div>
+   <div><h3>Each ingredient can be planned</h3><p>Distance, angle, colour and the size of the light can all be written down, repeated and tested, just like choosing a typeface or a colour palette.</p></div>
+   <div><h3>Meaning comes from expectation and hiding</h3><p>Audiences judge light against what they know from everyday life and from genre films, and they react strongly when something is hidden. Designers can work with these instincts or against them.</p></div>
+   <div><h3>Limits of this project</h3><p>Some of the research uses small groups of people, the "pleasing light" curve is debated, and colour meanings change between cultures. That's why my plan ends with a real audience test.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band lightband credits" id="sources" style="--bandbg:#f6f4f9">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <ol class="refs">
+   <li>Ramachandran, V. S. (1988). Perception of shape from shading. <em>Nature</em>, 331, 163–166. <a href="https://www.nature.com/articles/331163a0">nature.com</a></li>
+   <li>Kleffner, D. A., &amp; Ramachandran, V. S. (1992). On the perception of shape from shading. <em>Perception &amp; Psychophysics</em>, 52(1), 18–36.</li>
+   <li>Huttunen, S. (2022). Ecological approach to cinematographic lighting of the human face: a pilot study. <em>Baltic Screen Media Review</em>, 10(2), 274–291. <a href="https://reference-global.com/article/10.2478/bsmr-2022-0020">reference-global.com</a></li>
+   <li>Huttunen, S. (2025). Faces in shadows: silhouette light, underlight and toplight elicit increased early posterior negativity. <em>Frontiers in Neuroscience</em>, 19. <a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2025.1553977">doi.org/10.3389/fnins.2025.1553977</a></li>
+   <li>Kruithof, A. A. (1941). Tubular luminescence lamps for general illumination. <em>Philips Technical Review</em>, 6, 65–96.</li>
+   <li>Fotios, S. (2017). A revised Kruithof graph based on empirical data. <em>LEUKOS</em>. <a href="https://eprints.whiterose.ac.uk/98531/17/Fotios_2017_a_new_Kruithof_graph.pdf">eprints.whiterose.ac.uk</a></li>
+   <li>Otterbring, T., Löfgren, M., &amp; Lestelius, M. (2014). Let there be light! Lighting and consumer evaluations of packaged food products. <em>Journal of Sensory Studies</em>, 29(4), 294–300. <a href="https://www.kau.se/en/news/new-publication-let-there-be-light-initial-exploratory-study-whether-lighting-influences">kau.se</a></li>
+   <li>Creusen, M., Pont, S., &amp; Schoormans, J. (2017). Lighting up your product! The influence of retail lighting on product perception. EMAC 2017. <a href="https://research.tudelft.nl/en/publications/lighting-up-your-product-the-influence-of-retail-lighting-on-prod">research.tudelft.nl</a></li>
+   <li>Warm for fun, cool for work: the effect of color temperature on users' attitudes and behaviors toward hedonic vs. utilitarian mobile apps (2024). <em>Journal of Research in Interactive Marketing</em>. <a href="https://emerald.com/insight/content/doi/10.1108/JRIM-03-2024-0149/full/html">emerald.com</a></li>
+   <li>CBS News (2014). Cinematographer Gordon Willis, 1931–2014. <a href="https://www.cbsnews.com/pictures/cinematographer-gordon-willis-1931-2014">cbsnews.com</a>; BFI, Gordon Willis: a career in 12 pictures. <a href="https://bfi.org.uk/features/gordon-willis-career-12-pictures">bfi.org.uk</a></li>
+   <li>ZEISS (2022). The ZEISS Planar 0.7/50 mm comes back home. <a href="https://www.zeiss.com/consumer-products/int/home/content/newsroom/news-overview/2022/zeiss-planar-07-50.html">zeiss.com</a></li>
+   <li>Bosley, R. (2017). Uncanny Valley: Blade Runner 2049. <em>American Cinematographer</em>. <a href="https://theasc.com/articles/uncanny-valley-blade-runner-2049">theasc.com</a>; on the Las Vegas filter pack: <a href="https://www.ecgprod.com/?p=8955">ecgprod.com</a></li>
+   <li>American Cinematographer. Euphoria, season 2 (Marcell Rév). <a href="https://theasc.com/article/euphoria-season-2/">theasc.com</a></li>
+  </ol>
+ </div>
+</section>
+<footer class="band tealband"><div class="wrap"><p class="big">Light / Meaning</p><p>A free-choice course project on optics, cinema and multimedia design. Every frame on this page is calculated live in your browser.</p></div></footer>
+
+<script src="js/renderer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
