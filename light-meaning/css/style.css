@@ -298,3 +298,20 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 .case .src{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 @media(max-width:960px){.prob,.rq,.disc3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.isqfig,.cosfig{grid-template-columns:minmax(0,1fr)}.phys{padding:14px}}
+
+/* case cards: real still + palette */
+.case .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .35s}
+.case .ph[data-view="still"] .still{opacity:1}
+.case .ph[data-view="still"] .plot{opacity:0;pointer-events:none}
+.case .plot{transition:opacity .3s}
+.vtog{position:absolute;left:10px;top:calc(8% + 10px);z-index:4;display:flex;background:#fff;border:2px solid #16131c;border-radius:99px;padding:2px;gap:2px}
+.vtog button{font:600 12.5px/1 Outfit,sans-serif;border:0;background:none;color:#16131c;padding:6px 11px;border-radius:99px;cursor:pointer}
+.vtog button[aria-pressed="true"]{background:#16131c;color:#fff}
+.vtog button:focus-visible{outline:2px solid var(--tang);outline-offset:2px}
+.cpal{display:flex;height:22px;border-bottom:2px solid var(--line)}
+.cpal i{flex:1}
+.case h3 .yr{font:500 15px/1 Outfit,sans-serif;color:var(--mute);letter-spacing:0}
+.facts li{grid-template-columns:52px minmax(0,1fr)}
+.facts b{width:auto;height:24px;border-radius:99px;font-size:12px;padding:0 6px;background:#fff}
+.case .cr{font-size:12.5px;color:var(--mute);margin:4px 0 0;font-style:italic}
+.vtog[hidden],.case .cr[hidden]{display:none}
