@@ -8,7 +8,7 @@ Same face, same line ("No, I am your father."). Only the light changes. Drag the
 
 ## What's inside
 
-- **Live light lab**: drag the light directly on the frame, pick a mood, or fine-tune brightness, colour, shadows and extras. Every frame is calculated in the browser from real optics (inverse-square falloff, Lambert shading, soft shadows from area lights, fixed 5600 K white balance), not a filter.
+- **Live light lab**: drag the light directly on the frame, pick a mood, or fine-tune brightness, colour, shadows and extras. Every frame is calculated in the browser from real optics (inverse-square falloff, Lambert shading, soft shadows from area lights, fixed 5600 K white balance). The star is a pepper meme: the photo is converted into a colour map and a surface map (`img/pepper_a.png`, `img/pepper_n.png`) and relit live, not a filter.
 - **Reading panel**: what the lighting "reads as", three meters (safe ↔ threatening, revealing ↔ concealing, warm ↔ cold) and a top-view lighting plot.
 - **The four ingredients of light**: brightness, direction, colour and shadows explained in plain language, with optional "science bit" boxes.
 - **How films use light**: Rembrandt lighting, The Godfather, Barry Lyndon, Blade Runner 2049 and Euphoria, each with a colour palette and a lab recreation, plus two advertising studies. Add your own stills to `img/stills/` (see the README there) and a Real / Lab switch appears on each card.
