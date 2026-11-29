@@ -132,7 +132,7 @@ const near=(a,b,t)=>Math.abs(a-b)<=t;
 let fc=200;
 function sync(fast){
  Object.keys(SL).forEach(k=>{const r=$('#r-'+k),s=SL[k],v=st[k];if(Math.abs(+r.value-v)>s.st/2)r.value=v;r.style.setProperty('--v',((v-s.min)/(s.max-s.min)*100)+'%');$('#o-'+k).textContent=s.f(k==='k'||k==='rimK'?Math.round(v/50)*50:k==='az'||k==='el'?Math.round(v):v)});
- sun.style.left=(50+st.az/180*46)+'%';sun.style.top=(50-st.el/80*44)+'%';sun.style.background=kcss(st.k);
+ stage.style.setProperty('--lc',kcss(st.k)); sun.style.left=(50+st.az/180*46)+'%';sun.style.top=(50-st.el/80*44)+'%';sun.style.background=kcss(st.k);
  const behind=Math.abs(st.az)>95;sun.classList.toggle('behind',behind);sunl.hidden=!behind;
  const a=Math.round(st.az),e=Math.round(st.el);
  $('#dval').textContent='Light is '+(a===0?'straight in front':Math.abs(a)+'° to the '+(a>0?'right':'left'))+', '+(e===0?'at eye level':Math.abs(e)+'° '+(e>0?'above':'below'))+'.';
@@ -243,4 +243,18 @@ $('#balls').innerHTML=[['Top','50% 4%'],['45°','30% 22%'],['Side','4% 50%'],['B
 $('#ksw').innerHTML=[[1900,'Candle'],[3200,'Tungsten'],[3500,'Golden hour'],[5600,'Daylight'],[6500,'Overcast'],[10000,'Blue sky']].map(r=>'<div><i style="background:'+kcss(r[0])+'"></i>'+r[1]+'<br><span class="mute">'+r[0]+' K</span></div>').join('');
 
 sync(false);
+}
+
+/* ===== 2025 polish: progress bar, cursor spotlight, reveals, light-coloured glow ===== */
+{const d=document.documentElement;d.classList.add('js');
+ const bar=document.getElementById('prog');let pend=false;
+ const upd=()=>{pend=false;const m=d.scrollHeight-innerHeight;bar.style.setProperty('--p',m>0?Math.min(1,scrollY/m):0)};
+ addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(upd)}},{passive:true});upd();
+ const hero=document.querySelector('.hero');let hp=false,hx=0,hy=0;
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hx=e.clientX-r.left;hy=e.clientY-r.top;if(!hp){hp=true;requestAnimationFrame(()=>{hp=false;hero.style.setProperty('--mx',hx+'px');hero.style.setProperty('--my',hy+'px')})}});
+ const sel='section[id]>.wrap>h2,.lede,.prob>*,.rq>*,.pc,.tp3,.case,.common,.trio>*,.strip,.duo2>*,.brief>*,.scene,.disc3>*,.tbl,.concl>div,.apa li';
+ const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('#lab'));
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*70+'ms';el.classList.add('on');io.unobserve(el)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e=>{e.classList.add('rv');io.observe(e)})}
 }
