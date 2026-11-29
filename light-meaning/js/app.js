@@ -73,18 +73,25 @@ function moodOf(p){
 
 /* render queue: background worker, progressive quality, latest-wins */
 let worker=null,busy=null;const jobs=new Map();
-try{const src='const R=('+RENDERER.toString()+')();onmessage=e=>{const d=e.data;const px=R(d.p,d.w,d.h,d.n);postMessage({key:d.key,w:d.w,h:d.h,px},[px.buffer])}';
+let ready=false;
+try{const src='const R=('+RENDERER.toString()+')();onmessage=e=>{const d=e.data;if(d.asset){R.set(d.asset);return}const px=R(d.p,d.w,d.h,d.n);postMessage({key:d.key,w:d.w,h:d.h,px},[px.buffer])}';
  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
  worker.onmessage=e=>{const j=busy;busy=null;if(j)paint(j,e.data.px);pump()};
  worker.onerror=()=>{const j=busy;worker=null;busy=null;if(j&&!jobs.has(j.key))jobs.set(j.key,j);pump()};
 }catch(e){worker=null}
 function submit(key,cv,p,w,h,n,prio){if(!w||!h)return;jobs.set(key,{key,cv,p:{...p},w,h,n,prio});pump()}
-function pump(){if(busy||!jobs.size)return;let b=null;for(const j of jobs.values())if(!b||j.prio>b.prio)b=j;jobs.delete(b.key);busy=b;
+function pump(){if(!ready||busy||!jobs.size)return;let b=null;for(const j of jobs.values())if(!b||j.prio>b.prio)b=j;jobs.delete(b.key);busy=b;
  if(worker)worker.postMessage({key:b.key,p:b.p,w:b.w,h:b.h,n:b.n});
  else setTimeout(()=>{const px=R(b.p,b.w,b.h,b.n);busy=null;paint(b,px);pump()},0)}
 function paint(j,px){const cv=j.cv;let off=cv._off;if(!off)off=cv._off=document.createElement('canvas');if(off.width!==j.w||off.height!==j.h){off.width=j.w;off.height=j.h}
  off.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px.buffer||px),j.w,j.h),0,0);
  const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(off,0,0,cv.width,cv.height)}
+/* load the pepper: colour map + surface map, then start rendering */
+{const get=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
+ Promise.all([get('img/pepper_a.png'),get('img/pepper_n.png')]).then(([ia,ib])=>{const N=ia.naturalWidth,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(ia,0,0);const a=x.getImageData(0,0,N,N).data;x.clearRect(0,0,N,N);x.drawImage(ib,0,0);const b=x.getImageData(0,0,N,N).data;
+  const asset={N,a:new Uint8Array(a),b:new Uint8Array(b)};R.set(asset);if(worker)worker.postMessage({asset});ready=true;pump()})
+ .catch(()=>{ready=true;pump()})}
 const fitCv=cv=>{const el=cv.parentElement,d=Math.min(2,window.devicePixelRatio||1),W=Math.round(el.clientWidth*d),H=Math.round(el.clientHeight*d);if(W&&H&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H;return true}return false};
 
 const main=$('#main'),stage=$('#stage');let idle=0;
