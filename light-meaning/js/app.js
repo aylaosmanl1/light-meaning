@@ -238,7 +238,7 @@ smalls.forEach(cv=>roS.observe(cv.parentElement));
   g+='<polyline fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" points="'+pts.map(([l,v])=>x(l).toFixed(1)+','+(H-B0-(v/mx)*(H-B0-T0)).toFixed(1)).join(' ')+'"/>'});
  sv.innerHTML=g}}
 /* principle diagrams */
-$('#isq').innerHTML=[1,1.5,2,3,4].map(d=>{const e=1/(d*d);return '<span>'+d+' m</span><div class="bar" style="width:'+(e*100)+'%"></div><span class="n">'+Math.round(e*100)+'%, '+(d===1?'0':'−'+(2*Math.log2(d)).toFixed(1))+' stops</span>'}).join('');
+$('#isq').innerHTML=[1,1.5,2,3,4].map(d=>{const e=1/(d*d);return '<span>'+d+' m</span><div class="bar" style="width:'+(e*100)+'%"></div><span class="n">'+Math.round(e*100)+'% of the light</span>'}).join('');
 $('#balls').innerHTML=[['Top','50% 4%'],['45°','30% 22%'],['Side','4% 50%'],['Below','50% 96%'],['Behind','']].map(b=>'<div><div class="ball" style="background:'+(b[1]?'radial-gradient(circle at '+b[1]+',#fff 0,#d9d9d4 18%,#76766f 55%,#2a2a2a 85%)':'radial-gradient(circle,#2a2a2a 62%,#6c6c66 70%,#fafaf7 74%)')+'"></div>'+b[0]+'</div>').join('');
 $('#ksw').innerHTML=[[1900,'Candle'],[3200,'Tungsten'],[3500,'Golden hour'],[5600,'Daylight'],[6500,'Overcast'],[10000,'Blue sky']].map(r=>'<div><i style="background:'+kcss(r[0])+'"></i>'+r[1]+'<br><span class="mute">'+r[0]+' K</span></div>').join('');
 
