@@ -6,7 +6,7 @@
 function RENDERER(){
  const U=.22,BZ=-1.5,C=[0,.2,0];
  /* where the photo sits in the scene (scene units, 1 unit = 22 cm) */
- const SZ=1.62,X0=-SZ/2,Y0=.2+SZ/2,T=.52;
+ const SZ=1.62,X0=-SZ/2,Y0=.2+SZ/2,T=.59;
  let A=null;
  const norm=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l]};
  const raw=k=>{const t=k/100;let r,g,b;if(t<=66){r=255;g=99.4708025861*Math.log(t)-161.1195681661}else{r=329.698727446*Math.pow(t-60,-.1332047592);g=288.1221695283*Math.pow(t-60,-.0755148492)}if(t>=66)b=255;else if(t<=19)b=0;else b=138.5177312231*Math.log(t-10)-305.0447927307;return [r,g,b].map(v=>Math.min(255,Math.max(0,v))/255)};
