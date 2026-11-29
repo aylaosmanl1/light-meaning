@@ -3,8 +3,8 @@
    camera white balance fixed at 5600 K. Used on the main thread and inside a Web Worker. */
 function RENDERER(){
  const U=.22,BZ=-1.5,C=[0,.2,0];
- /* head, brow, nose, ears, neck, shoulders, eyes, lips, chin. Last value: 1 = eye material */
- const EL=[[0,.28,0,.40,.52,.44,0],[0,.43,.31,.30,.06,.13,0],[0,.20,.40,.065,.15,.11,0],[-.40,.25,0,.06,.12,.08,0],[.40,.25,0,.06,.12,.08,0],[0,-.42,-.02,.19,.36,.19,0],[0,-.98,-.05,.86,.34,.42,0],[-.155,.322,.342,.088,.064,.082,1],[.155,.322,.342,.088,.064,.082,1],[0,.0,.35,.10,.034,.05,0],[0,-.12,.27,.12,.08,.08,0]];
+ /* head, brow, nose, ears, neck, shoulders, eyes, lips. Last value: 1 = eye material */
+ const EL=[[0,.28,0,.40,.52,.44,0],[0,.43,.31,.30,.06,.13,0],[0,.20,.40,.065,.15,.11,0],[-.40,.25,0,.06,.12,.08,0],[.40,.25,0,.06,.12,.08,0],[0,-.42,-.02,.19,.36,.19,0],[0,-.98,-.05,.86,.34,.42,0],[-.155,.322,.342,.088,.064,.082,1],[.155,.322,.342,.088,.064,.082,1],[0,.0,.35,.10,.034,.05,0]];
  const norm=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l]};
  const hit=(e,ox,oy,oz,dx,dy,dz)=>{const ax=(ox-e[0])/e[3],ay=(oy-e[1])/e[4],az=(oz-e[2])/e[5],bx=dx/e[3],by=dy/e[4],bz=dz/e[5];const A=bx*bx+by*by+bz*bz,B=2*(ax*bx+ay*by+az*bz),Cc=ax*ax+ay*ay+az*az-1,D=B*B-4*A*Cc;if(D<0)return -1;const q=Math.sqrt(D);let t=(-B-q)/(2*A);if(t>1e-4)return t;t=(-B+q)/(2*A);return t>1e-4?t:-1};
  const raw=k=>{const t=k/100;let r,g,b;if(t<=66){r=255;g=99.4708025861*Math.log(t)-161.1195681661}else{r=329.698727446*Math.pow(t-60,-.1332047592);g=288.1221695283*Math.pow(t-60,-.0755148492)}if(t>=66)b=255;else if(t<=19)b=0;else b=138.5177312231*Math.log(t-10)-305.0447927307;return [r,g,b].map(v=>Math.min(255,Math.max(0,v))/255)};
