@@ -315,3 +315,53 @@ dt{color:var(--mute);font-weight:600}dd{margin:0}
 .facts b{width:auto;height:24px;border-radius:99px;font-size:12px;padding:0 6px;background:#fff}
 .case .cr{font-size:12.5px;color:var(--mute);margin:4px 0 0;font-style:italic}
 .vtog[hidden],.case .cr[hidden]{display:none}
+
+/* ===== 2025 polish: glow, grain, motion ===== */
+/* film grain over the whole page */
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.035;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+/* scroll progress, coloured like the kelvin scale */
+.prog{position:fixed;left:0;right:0;top:0;height:5px;z-index:70;pointer-events:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#ff6b35,#ffb36b,#fff3e0,#a3e6dc,#3a5bff);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+/* hero: drifting coloured light + a spotlight that follows the cursor */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero>.wrap{position:relative;z-index:1}
+.aura{position:absolute;inset:0;z-index:0;pointer-events:none}
+.aura i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:multiply}
+.aura i:nth-child(1){width:46vw;height:46vw;left:58%;top:-18%;background:#ff8a5c;animation:drift1 22s ease-in-out infinite alternate}
+.aura i:nth-child(2){width:38vw;height:38vw;left:-10%;top:28%;background:#ff8fb1;opacity:.35;animation:drift2 26s ease-in-out infinite alternate}
+.aura i:nth-child(3){width:34vw;height:34vw;left:40%;top:55%;background:#6f8bff;opacity:.3;animation:drift3 30s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-12vw,10vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(14vw,-8vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(-10vw,-14vh) scale(1.2)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,18%),rgba(255,255,255,.55),rgba(255,255,255,0) 60%);transition:opacity .4s}
+/* the word "light" glows through the kelvin range */
+.gw{background:linear-gradient(100deg,#ff6b35 0%,#ff9f1c 22%,#ff8fb1 45%,#3a5bff 70%,#ff6b35 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #16131c;animation:gw 9s linear infinite;padding-right:.04em}
+@keyframes gw{to{background-position:-250% 0}}
+/* numbered section labels */
+body{counter-reset:sec}
+section[id]>.wrap>h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:inline-grid;place-items:center;vertical-align:.45em;margin-right:14px;width:2.1em;height:2.1em;font:700 15px/1 Outfit,sans-serif;letter-spacing:0;border-radius:50%;background:#16131c;color:#fff;box-shadow:3px 3px 0 var(--tang)}
+.c-sky section[id]>.wrap>h2::before,#conclusions h2::before{background:#fff;color:#16131c;box-shadow:3px 3px 0 #16131c}
+/* the stage glows in the colour of the light */
+.stage{box-shadow:6px 6px 0 #16131c,0 24px 80px -18px var(--lc,transparent);transition:box-shadow .5s}
+.sunmk{transition:background .3s}
+.sunmk::after{content:"";position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle,var(--lc,#fff) 0,transparent 70%);opacity:.75;animation:pulse 2.4s ease-in-out infinite;z-index:-1}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.25}}
+/* lift on hover */
+.case,.pc,.trio .tile,.duo2 .tile,.disc3 .tile,.scene .tile,.common{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+@media(hover:hover){
+ .case:hover,.pc:hover,.trio .tile:hover,.duo2 .tile:hover,.disc3 .tile:hover,.scene .tile:hover,.common:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--line)}
+ .case .still,.case canvas{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+ .case:hover .still,.case:hover canvas{transform:scale(1.05)}
+ .mood:hover,.chips button:hover{transform:translateY(-2px)}
+}
+.mood,.chips button{transition:transform .2s,background .2s}
+/* colour palette strips shimmer on hover */
+.cpal i{transition:flex .35s}
+.case:hover .cpal i:hover{flex:2.4}
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){body::after,.aura i,.gw,.sunmk::after{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
