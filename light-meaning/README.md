@@ -11,7 +11,7 @@ Same face, same line ("No, I am your father."). Only the light changes. Drag the
 - **Live light lab**: drag the light directly on the frame, pick a mood, or fine-tune brightness, colour, shadows and extras. Every frame is calculated in the browser from real optics (inverse-square falloff, Lambert shading, soft shadows from area lights, fixed 5600 K white balance), not a filter.
 - **Reading panel**: what the lighting "reads as", three meters (safe ↔ threatening, revealing ↔ concealing, warm ↔ cold) and a top-view lighting plot.
 - **The four ingredients of light**: brightness, direction, colour and shadows explained in plain language, with optional "science bit" boxes.
-- **How films use light**: Rembrandt lighting, The Godfather, Barry Lyndon, Blade Runner 2049 and Euphoria, each recreated in the lab, plus two advertising studies.
+- **How films use light**: Rembrandt lighting, The Godfather, Barry Lyndon, Blade Runner 2049 and Euphoria, each with a colour palette and a lab recreation, plus two advertising studies. Add your own stills to `img/stills/` (see the README there) and a Real / Lab switch appears on each card.
 - **Same line, eight genres**: one actor and one line lit as documentary, thriller, horror, film noir, mystery, romance, sci-fi and music video.
 - **My lighting plan**: OFFLINE, a 30-second vertical short film about switching off your phone, told through light from 23:47 to 07:10.
 - **Conclusions and sources**.
