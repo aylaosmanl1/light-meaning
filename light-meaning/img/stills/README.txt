@@ -5,8 +5,7 @@ Put your own film stills here and they appear automatically on the case-study ca
   godf.jpg   The Godfather (1972)
   barry.jpg  Barry Lyndon (1975)
   br49.jpg   Blade Runner 2049 (2017), a Las Vegas scene
-  euph.jpg   Euphoria (2019-)
 
-If a file is missing, that card simply shows the lab recreation.
+Euphoria has no still on purpose. If a file is missing, that card simply shows the lab recreation.
 The film stills are copyrighted: they are used here as small illustrations for
 criticism and study, with the source credited under each card.
